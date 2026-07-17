@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savor & Share - Easy Beginner Recipes</title>
+    <!-- Google Fonts for warm, attractive styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for rating stars -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar (Stays constant across all pages) -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="nav-logo">
+                <span class="logo-icon">🍳</span>
+                <span class="logo-text">Savor<span class="highlight">&</span>Share</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="navbar" id="navbar">
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-target="home-page">Home</a>
+                    <a href="#" class="nav-link" data-target="add-recipe-page">Add Recipe</a>
+                </div>
+                <div class="nav-categories">
+                    <button class="cat-btn active" data-category="all">All</button>
+                    <button class="cat-btn" data-category="meals">Meals</button>
+                    <button class="cat-btn" data-category="snack">Snacks</button>
+                    <button class="cat-btn" data-category="desserts">Desserts</button>
+                    <button class="cat-btn" data-category="drinks">Drinks</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-container">
+        
+        <!-- ================= HOME PAGE ================= -->
+        <section id="home-page" class="page-section active">
+            <!-- Hero banner welcoming beginners -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1>Cooking Made Warm & Simple</h1>
+                    <p>Delightful, fail-proof recipes designed for those just beginning their culinary adventures.</p>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filter-controls">
+                <h3>Discover Recipes</h3>
+                <div class="filters-wrapper">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search recipes or ingredients...">
+                    </div>
+                    <div class="rating-filter">
+                        <label for="rating-select"><i class="fas fa-star"></i> Min Rating:</label>
+                        <select id="rating-select">
+                            <option value="0">All Ratings</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="5">5 Stars only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe Grid -->
+            <div class="recipe-grid" id="recipe-grid">
+                <!-- Recipe Cards will be injected dynamically here by JavaScript -->
+                <div class="loading-spinner">Loading delicious recipes...</div>
+            </div>
+        </section>
+
+
+        <!-- ================= RECIPE DETAIL PAGE ================= -->
+        <section id="recipe-detail-page" class="page-section">
+            <button class="back-btn" id="back-to-home"><i class="fas fa-arrow-left"></i> Back to Recipes</button>
+            
+            <div class="recipe-detail-container" id="recipe-detail-content">
+                <!-- Injected dynamically by JavaScript -->
+            </div>
+
+            <!-- Social Review Section -->
+            <div class="reviews-section">
+                <h3>Community Reviews & Ratings</h3>
+                
+                <!-- Feedback Form -->
+                <form id="feedback-form" class="feedback-form">
+                    <h4>Add Your Review</h4>
+                    <div class="rating-input-container">
+                        <span>Your Rating: </span>
+                        <div class="star-rating-picker" id="star-picker">
+                            <i class="far fa-star star-option" data-value="1"></i>
+                            <i class="far fa-star star-option" data-value="2"></i>
+                            <i class="far fa-star star-option" data-value="3"></i>
+                            <i class="far fa-star star-option" data-value="4"></i>
+                            <i class="far fa-star star-option" data-value="5"></i>
+                        </div>
+                        <input type="hidden" id="selected-rating" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="comment-input" rows="3" placeholder="Tell us how it tasted! Any beginner tips?" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn primary">Submit Review</button>
+                </form>
+
+                <!-- Reviews Feed -->
+                <div class="comments-list" id="comments-list">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= ADD RECIPE PAGE ================= -->
+        <section id="add-recipe-page" class="page-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Share Your Recipe</h2>
+                    <p>Contribute your recipe to the community! Your recipe will remain saved in our app's live database.</p>
+                </div>
+
+                <form id="add-recipe-form">
+                    <div class="form-group">
+                        <label for="recipe-title">Recipe Name</label>
+                        <input type="text" id="recipe-title" placeholder="e.g., Fluffy Golden Pancakes" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipe-category">Category</label>
+                            <select id="recipe-category" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="meals">Meals</option>
+                                <option value="snack">Snacks</option>
+                                <option value="desserts">Desserts</option>
+                                <option value="drinks">Drinks</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipe-time">Cooking Time (minutes)</label>
+                            <input type="number" id="recipe-time" placeholder="e.g., 25" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-image">Image URL</label>
+                        <input type="url" id="recipe-image" placeholder="Paste a direct image link (or leave blank for food placeholder)">
+                        <p class="field-tip">Tip: You can use free URLs from Unsplash, Pexels, or host images online.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-ingredients">Ingredients <span class="label-hint">(one per line)</span></label>
+                        <textarea id="recipe-ingredients" rows="5" placeholder="e.g.&#10;2 cups of all-purpose flour&#10;1 tbsp sugar&#10;2 eggs&#10;1 cup of milk" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-instructions">Steps & Instructions <span class="label-hint">(one step per line)</span></label>
+                        <textarea id="recipe-instructions" rows="6" placeholder="e.g.&#10;Whisk dry ingredients in a large bowl.&#10;Pour milk and cracked eggs into the dry mixture.&#10;Heat buttered pan on medium and cook until golden brown." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn primary-btn-large">Publish Recipe</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Savor & Share. Made with warmth for absolute beginners.</p>
+    </footer>
+
+    <!-- Firebase SDK Modular Scripts (Imported as Modules via Browser CDN) -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
